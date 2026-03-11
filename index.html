@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>אילוף כלבים - 8 טיפים חיוניים</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --black: #000000;
+  --white: #f5f5f7;
+  --gray: #86868b;
+  --blue: #2997ff;
+  --orange: #ff9f0a;
+  --green: #30d158;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--black);
+  font-family: 'Heebo', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  cursor: none;
+}
+
+body.show-cursor { cursor: auto; }
+
+.deck {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+.slide {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 80px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 500ms ease;
+}
+
+.slide.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.slide.active .reveal {
+  animation: fadeUp 700ms ease forwards;
+}
+
+.slide.active .reveal-delay-1 { animation-delay: 150ms; }
+.slide.active .reveal-delay-2 { animation-delay: 300ms; }
+.slide.active .reveal-delay-3 { animation-delay: 450ms; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(35px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.bg-black {
+  background: var(--black);
+  color: var(--white);
+}
+
+.bg-blue {
+  background: linear-gradient(180deg, #0a1628 0%, #0d1f3c 100%);
+  color: var(--white);
+}
+
+.bg-dark-blue {
+  background: linear-gradient(180deg, #000 0%, #0a1628 100%);
+  color: var(--white);
+}
+
+.hero-title {
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  opacity: 0;
+}
+
+.statement {
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.3;
+  max-width: 900px;
+  opacity: 0;
+}
+
+.subtitle {
+  font-size: clamp(1.1rem, 2.5vw, 1.8rem);
+  font-weight: 300;
+  color: var(--gray);
+  margin-top: 20px;
+  opacity: 0;
+}
+
+.big-emoji {
+  font-size: clamp(5rem, 12vw, 10rem);
+  line-height: 1;
+  opacity: 0;
+  margin-bottom: 30px;
+}
+
+.gradient-blue {
+  background: linear-gradient(135deg, #64d2ff, var(--blue), #bf5af2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.tip-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 30px;
+  padding: 50px 40px;
+  max-width: 800px;
+  width: 100%;
+  opacity: 0;
+}
+
+.tip-number {
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--blue);
+  margin-bottom: 20px;
+}
+
+.tip-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.tip-desc {
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--gray);
+  line-height: 1.5;
+}
+
+.navigation {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 15px;
+  z-index: 1000;
+}
+
+.nav-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  cursor: pointer;
+  transition: all 300ms ease;
+}
+
+.nav-dot.active {
+  background: var(--white);
+  transform: scale(1.3);
+}
+
+.nav-arrow {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 1000;
+  transition: all 300ms ease;
+  font-size: 1.5rem;
+  color: var(--white);
+}
+
+.nav-arrow:hover {
+  background: rgba(255,255,255,0.2);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.nav-arrow.prev { left: 40px; }
+.nav-arrow.next { right: 40px; }
+
+.glow-circle {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(41,151,255,0.3) 0%, transparent 70%);
+  filter: blur(80px);
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.glow-circle.center {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@media (max-width: 768px) {
+  .slide { padding: 40px 20px; }
+  .tip-card { padding: 35px 25px; }
+  .tip-number { font-size: 2rem; }
+  .tip-title { font-size: 1.8rem; }
+  .tip-desc { font-size: 1.2rem; }
+}
+</style>
+</head>
+<body class="show-cursor">
+
+<div class="deck">
+
+<!-- SLIDE 1: Title -->
+<div class="slide bg-black active">
+  <div class="glow-circle center"></div>
+  <div class="big-emoji reveal">🐕</div>
+  <h1 class="hero-title gradient-blue reveal reveal-delay-1">אילוף כלבים</h1>
+  <p class="subtitle reveal reveal-delay-2">8 טיפים חיוניים מהמומחים המובילים</p>
+  <p class="subtitle reveal reveal-delay-3" style="font-size: 1rem; margin-top: 40px; color: #555;">מבוסס על מחקר מ-AKC (American Kennel Club)</p>
+</div>
+
+<!-- SLIDE 2: Tip 1 -->
+<div class="slide bg-dark-blue">
+  <div class="tip-card reveal">
+    <div class="tip-number">1️⃣</div>
+    <div class="tip-title">ציפיות נכונות</div>
+    <div class="tip-desc">גור הוא תינוק, לא מבוגר מיניאטורי.<br>התאימו את הציפיות שלכם בהתאם.</div>
+  </div>
+</div>
+
+<!-- SLIDE 3: Tip 2 -->
+<div class="slide bg-black">
+  <div class="tip-card reveal">
+    <div class="tip-number">2️⃣</div>
+    <div class="tip-title">הגנה על הבית</div>
+    <div class="tip-desc">השתמשו בשערים, כלוב ומתחם בטוח.<br>מניעת תאונות = מניעת הרגלים רעים.</div>
+  </div>
+</div>
+
+<!-- SLIDE 4: Tip 3 -->
+<div class="slide bg-blue">
+  <div class="tip-card reveal">
+    <div class="tip-number">3️⃣</div>
+    <div class="tip-title">למדו שפת גוף</div>
+    <div class="tip-desc">הכלב שלכם מדבר איתכם - באמצעות הגוף.<br>הקשיבו, תצפו, ותלמדו לקרוא את השפה.</div>
+  </div>
+</div>
+
+<!-- SLIDE 5: Tip 4 -->
+<div class="slide bg-black">
+  <div class="tip-card reveal">
+    <div class="tip-number">4️⃣</div>
+    <div class="tip-title">פרסים איכותיים</div>
+    <div class="tip-desc">חתיכת עוף, גבינה או כבד = פי 10 מוטיבציה<br>מאשר חטיף מהחנות. השקיעו בפרסים הנכונים!</div>
+  </div>
+</div>
+
+<!-- SLIDE 6: Tip 5 -->
+<div class="slide bg-dark-blue">
+  <div class="tip-card reveal">
+    <div class="tip-number">5️⃣</div>
+    <div class="tip-title">תפסו אותו עושה טוב</div>
+    <div class="tip-desc">קל לנזוף. קשה יותר לחזק התנהגות טובה.<br>תגמלו כשהכלב עושה דברים נכונים!</div>
+  </div>
+</div>
+
+<!-- SLIDE 7: Tip 6 -->
+<div class="slide bg-blue">
+  <div class="tip-card reveal">
+    <div class="tip-number">6️⃣</div>
+    <div class="tip-title">תזמון מהיר</div>
+    <div class="tip-desc">תגמול חייב להגיע תוך שניות ספורות.<br>אחרת, הכלב לא יודע למה הוא מקבל אותו.</div>
+  </div>
+</div>
+
+<!-- SLIDE 8: Tip 7 -->
+<div class="slide bg-black">
+  <div class="tip-card reveal">
+    <div class="tip-number">7️⃣</div>
+    <div class="tip-title">תמיד שמחים כשהוא בא</div>
+    <div class="tip-desc">אף פעם לא לענוש כלב שבא אליכם -<br>גם אם הוא עשה משהו רע לפני כן. תמיד תגמלו!</div>
+  </div>
+</div>
+
+<!-- SLIDE 9: Tip 8 -->
+<div class="slide bg-dark-blue">
+  <div class="tip-card reveal">
+    <div class="tip-number">8️⃣</div>
+    <div class="tip-title">אתגר מנטלי</div>
+    <div class="tip-desc">כלב משועמם = כלב בבעיות.<br>פעילות פיזית + משחקי חשיבה = כלב מאושר.</div>
+  </div>
+</div>
+
+<!-- SLIDE 10: Final -->
+<div class="slide bg-black">
+  <div class="glow-circle center"></div>
+  <p class="statement reveal">זכרו:</p>
+  <h1 class="hero-title gradient-blue reveal reveal-delay-1" style="margin-top: 20px;">סבלנות +<br>עקביות =<br>הצלחה</h1>
+  <p class="subtitle reveal reveal-delay-2" style="font-size: 3rem; margin-top: 40px;">🐕💙</p>
+</div>
+
+</div>
+
+<!-- Navigation -->
+<div class="navigation">
+  <div class="nav-dot active"></div>
+  <div class="nav-dot"></div>
+  <div class="nav-dot"></div>
+  <div class="nav-dot"></div>
+  <div class="nav-dot"></div>
+  <div class="nav-dot"></div>
+  <div class="nav-dot"></div>
+  <div class="nav-dot"></div>
+  <div class="nav-dot"></div>
+  <div class="nav-dot"></div>
+</div>
+
+<div class="nav-arrow prev">←</div>
+<div class="nav-arrow next">→</div>
+
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.nav-dot');
+const totalSlides = slides.length;
+
+function showSlide(n) {
+  slides[currentSlide].classList.remove('active');
+  dots[currentSlide].classList.remove('active');
+  
+  currentSlide = (n + totalSlides) % totalSlides;
+  
+  slides[currentSlide].classList.add('active');
+  dots[currentSlide].classList.add('active');
+}
+
+function nextSlide() { showSlide(currentSlide + 1); }
+function prevSlide() { showSlide(currentSlide - 1); }
+
+document.querySelector('.nav-arrow.next').addEventListener('click', nextSlide);
+document.querySelector('.nav-arrow.prev').addEventListener('click', prevSlide);
+
+dots.forEach((dot, index) => {
+  dot.addEventListener('click', () => showSlide(index));
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+  if (e.key === 'ArrowLeft') prevSlide();
+});
+
+let touchStartX = 0;
+document.addEventListener('touchstart', (e) => {
+  touchStartX = e.touches[0].clientX;
+});
+
+document.addEventListener('touchend', (e) => {
+  const touchEndX = e.changedTouches[0].clientX;
+  if (touchStartX - touchEndX > 50) nextSlide();
+  if (touchEndX - touchStartX > 50) prevSlide();
+});
+</script>
+
+</body>
+</html>
